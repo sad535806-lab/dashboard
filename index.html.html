@@ -1,0 +1,1110 @@
+<!DOCTYPE html>
+<html lang="ar" dir="rtl">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>مشروع التخرج النهائي: تقييم الحوكمة والتحول الرقمي بكلية التربية - جامعة الإسكندرية</title>
+    <!-- Google Fonts - Cairo -->
+    <link rel="preconnect" href="https://fonts.googleapis.com">
+    <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+    <link href="https://fonts.googleapis.com/css2?family=Cairo:wght@300;400;600;700;800&display=swap" rel="stylesheet">
+    <!-- Tailwind CSS -->
+    <script src="https://cdn.tailwindcss.com"></script>
+    <!-- FontAwesome Icons -->
+    <link rel="stylesheet" href="https://cdnjs.cloudflare.com/ajax/libs/font-awesome/6.4.0/css/all.min.css">
+    <!-- Chart.js -->
+    <script src="https://cdn.jsdelivr.net/npm/chart.js"></script>
+    <script>
+        tailwind.config = {
+            theme: {
+                extend: {
+                    fontFamily: {
+                        sans: ['Cairo', 'sans-serif'],
+                    },
+                    colors: {
+                        govBlue: {
+                            50: '#f0f7ff',
+                            100: '#e0effe',
+                            500: '#0284c7',
+                            600: '#0369a1',
+                            700: '#0369a1',
+                            800: '#075985',
+                            900: '#0c4a6e',
+                        }
+                    }
+                }
+            }
+        }
+    </script>
+    <style>
+        .tab-content {
+            display: none;
+        }
+        .tab-content.active {
+            display: block;
+        }
+        .org-node {
+            transition: all 0.3s ease;
+        }
+        .org-node:hover {
+            transform: translateY(-2px);
+            box-shadow: 0 10px 15px -3px rgba(0, 0, 0, 0.1), 0 4px 6px -2px rgba(0, 0, 0, 0.05);
+        }
+    </style>
+</head>
+<body class="bg-slate-50 font-sans text-slate-800">
+
+    <div class="min-h-screen flex flex-col lg:flex-row">
+        
+        <!-- Sidebar Navigation -->
+        <aside class="w-full lg:w-80 bg-govBlue-900 text-white flex flex-col shadow-xl z-20 shrink-0">
+            <!-- Header/Logo Area -->
+            <div class="p-6 border-b border-govBlue-800 flex items-center justify-between">
+                <div class="flex items-center space-x-reverse space-x-3">
+                    <div class="bg-white text-govBlue-900 p-2.5 rounded-xl shadow-md">
+                        <i class="fa-solid fa-graduation-cap text-xl"></i>
+                    </div>
+                    <div>
+                        <h2 class="font-bold text-base leading-tight">كلية التربية</h2>
+                        <span class="text-xs text-govBlue-100 opacity-80">جامعة الإسكندرية</span>
+                    </div>
+                </div>
+            </div>
+            
+            <!-- Navigation Menu with EXACT document headers -->
+            <nav class="flex-1 px-4 py-6 space-y-1 overflow-y-auto max-h-[calc(100vh-140px)]">
+                <button onclick="switchTab('institution-info')" id="btn-institution-info" class="tab-btn w-full flex items-center space-x-reverse space-x-3 px-4 py-3 rounded-xl transition duration-200 bg-govBlue-800 text-white font-semibold">
+                    <i class="fa-solid fa-building-columns w-5 text-center"></i>
+                    <span>نبذة عن المؤسسة والهيكل التنظيمي</span>
+                </button>
+                <button onclick="switchTab('swot-analysis')" id="btn-swot-analysis" class="tab-btn w-full flex items-center space-x-reverse space-x-3 px-4 py-3 rounded-xl transition duration-200 text-govBlue-100 hover:bg-govBlue-800 hover:text-white">
+                    <i class="fa-solid fa-arrows-spin w-5 text-center"></i>
+                    <span>تحليل الوضع الحالي (SWOT)</span>
+                </button>
+                <button onclick="switchTab('governance-evaluation')" id="btn-governance-evaluation" class="tab-btn w-full flex items-center space-x-reverse space-x-3 px-4 py-3 rounded-xl transition duration-200 text-govBlue-100 hover:bg-govBlue-800 hover:text-white">
+                    <i class="fa-solid fa-scale-balanced w-5 text-center"></i>
+                    <span>تقييم عناصر الحوكمة وآليات الرقابة</span>
+                </button>
+                <button onclick="switchTab('digital-transformation')" id="btn-digital-transformation" class="tab-btn w-full flex items-center space-x-reverse space-x-3 px-4 py-3 rounded-xl transition duration-200 text-govBlue-100 hover:bg-govBlue-800 hover:text-white">
+                    <i class="fa-solid fa-laptop-code w-5 text-center"></i>
+                    <span>تقييم أبعاد التحول الرقمي</span>
+                </button>
+                <button onclick="switchTab('stakeholders')" id="btn-stakeholders" class="tab-btn w-full flex items-center space-x-reverse space-x-3 px-4 py-3 rounded-xl transition duration-200 text-govBlue-100 hover:bg-govBlue-800 hover:text-white">
+                    <i class="fa-solid fa-users-rectangle w-5 text-center"></i>
+                    <span>تحليل أصحاب المصلحة (Matrix)</span>
+                </button>
+                <button onclick="switchTab('risk-matrix')" id="btn-risk-matrix" class="tab-btn w-full flex items-center space-x-reverse space-x-3 px-4 py-3 rounded-xl transition duration-200 text-govBlue-100 hover:bg-govBlue-800 hover:text-white">
+                    <i class="fa-solid fa-triangle-exclamation w-5 text-center"></i>
+                    <span>تحليل المخاطر (Risk Matrix)</span>
+                </button>
+                <button onclick="switchTab('kpis')" id="btn-kpis" class="tab-btn w-full flex items-center space-x-reverse space-x-3 px-4 py-3 rounded-xl transition duration-200 text-govBlue-100 hover:bg-govBlue-800 hover:text-white">
+                    <i class="fa-solid fa-chart-line w-5 text-center"></i>
+                    <span>مؤشرات الأداء الرئيسية (KPIs)</span>
+                </button>
+                <button onclick="switchTab('benchmarking')" id="btn-benchmarking" class="tab-btn w-full flex items-center space-x-reverse space-x-3 px-4 py-3 rounded-xl transition duration-200 text-govBlue-100 hover:bg-govBlue-800 hover:text-white">
+                    <i class="fa-solid fa-code-compare w-5 text-center"></i>
+                    <span>المقارنة المرجعية (Benchmarking)</span>
+                </button>
+                <button onclick="switchTab('recommendations')" id="btn-recommendations" class="tab-btn w-full flex items-center space-x-reverse space-x-3 px-4 py-3 rounded-xl transition duration-200 text-govBlue-100 hover:bg-govBlue-800 hover:text-white">
+                    <i class="fa-solid fa-lightbulb w-5 text-center"></i>
+                    <span>التوصيات وخطة التطوير</span>
+                </button>
+            </nav>
+
+            <!-- Sidebar Footer -->
+            <div class="p-4 border-t border-govBlue-800 text-center">
+                <p class="text-[10px] text-govBlue-200">مشروع التخرج النهائي للحوكمة</p>
+                <p class="text-[10px] text-govBlue-300 font-semibold mt-1 font-mono">كلية التربية © 2026</p>
+            </div>
+        </aside>
+
+        <!-- Main Content Area -->
+        <main class="flex-1 flex flex-col min-w-0 overflow-y-auto">
+            <!-- Top Header -->
+            <header class="bg-white border-b border-slate-100 px-6 py-4 flex flex-col md:flex-row md:items-center justify-between gap-4 sticky top-0 z-10 shadow-sm">
+                <div>
+                    <h1 class="font-bold text-lg text-slate-900">مشروع التخرج النهائي: تقييم الحوكمة والتحول الرقمي بكلية التربية - جامعة الإسكندرية</h1>
+                    <p class="text-xs text-slate-500 mt-1">منظومة رقمية متكاملة لربط البيانات بمؤشرات تقييم الأداء والمحاكاة التفاعلية</p>
+                </div>
+                <div class="flex items-center space-x-reverse space-x-3">
+                    <span class="bg-govBlue-50 text-govBlue-800 text-xs px-3 py-1.5 rounded-full font-bold border border-govBlue-100">
+                        <i class="fa-solid fa-file-circle-check ml-1"></i> وثيقة معتمدة ومطابقة لملف "مشروع تخرج الحوكمة_2.docx"
+                    </span>
+                </div>
+            </header>
+
+            <div class="p-6 max-w-[1600px] w-full mx-auto space-y-6">
+
+                <!-- TAB 1: نبذة عن المؤسسة والهيكل التنظيمي العام -->
+                <section id="institution-info" class="tab-content active space-y-6">
+                    <div class="grid grid-cols-1 lg:grid-cols-3 gap-6">
+                        <!-- Brief info & Vision/Mission cards -->
+                        <div class="lg:col-span-2 space-y-6">
+                            <div class="bg-white p-6 rounded-3xl shadow-sm border border-slate-100">
+                                <h3 class="font-bold text-slate-900 text-lg border-b border-slate-100 pb-3 mb-4 flex items-center space-x-reverse space-x-2">
+                                    <i class="fa-solid fa-circle-info text-govBlue-600"></i>
+                                    <span>نبذة عن المؤسسة:</span>
+                                </h3>
+                                <p class="text-slate-700 font-semibold text-xs leading-relaxed mb-4">
+                                    <span class="text-govBlue-800">اسم المؤسسة:</span> كلية التربية/ جامعة الاسكندرية
+                                </p>
+                                <p class="text-slate-600 text-xs leading-relaxed">
+                                    تعد كلية التربية بجامعة الإسكندرية إحدى المؤسسات الأكاديمية العريقة في مصر، وهي تضطلع بدور ريادي في إعداد المعلمين والباحثين التربويين وتطوير المنظومات التعليمية بما يتواكب مع المعايير الدولية والاحتياجات القومية.
+                                </p>
+                            </div>
+
+                            <div class="grid grid-cols-1 md:grid-cols-2 gap-4">
+                                <div class="bg-gradient-to-br from-govBlue-50 to-govBlue-100/50 p-6 rounded-3xl border border-govBlue-100 flex flex-col justify-between">
+                                    <div>
+                                        <h4 class="font-bold text-govBlue-900 text-sm flex items-center space-x-reverse space-x-2 mb-2">
+                                            <i class="fa-solid fa-eye text-govBlue-600"></i>
+                                            <span>الرؤية:</span>
+                                        </h4>
+                                        <p class="text-slate-700 text-xs leading-relaxed font-light">
+                                            الريادة والتميز في إعداد المعلم والباحث التربوي وتطوير الممارسات المهنية تعليمياً وبحثياً ومجتمعياً، وتبوء مكانة مرموقة على المستويين المحلي والإقليمي في ضوء معايير الجودة الشاملة.
+                                        </p>
+                                    </div>
+                                </div>
+
+                                <div class="bg-gradient-to-br from-indigo-50 to-indigo-100/30 p-6 rounded-3xl border border-indigo-100 flex flex-col justify-between">
+                                    <div>
+                                        <h4 class="font-bold text-indigo-900 text-sm flex items-center space-x-reverse space-x-2 mb-2">
+                                            <i class="fa-solid fa-bullseye text-indigo-600"></i>
+                                            <span>الرسالة:</span>
+                                        </h4>
+                                        <p class="text-slate-700 text-xs leading-relaxed font-light">
+                                            تلتزم الكلية بإعداد معلم متميز قادر على المنافسة، وتطوير برامج الدراسات العليا والبحث العلمي لخدمة قضايا المجتمع التربوي، مع تبني استراتيجيات التحول الرقمي وتفعيل مبادئ الحوكمة المؤسسية.
+                                        </p>
+                                    </div>
+                                </div>
+                            </div>
+
+                            <div class="bg-white p-6 rounded-3xl shadow-sm border border-slate-100">
+                                <h4 class="font-bold text-slate-900 text-sm border-b border-slate-100 pb-3 mb-4 flex items-center space-x-reverse space-x-2">
+                                    <i class="fa-solid fa-list-check text-govBlue-600"></i>
+                                    <span>الأهداف الاستراتيجية:</span>
+                                </h4>
+                                <ul class="space-y-3 text-xs text-slate-700">
+                                    <li class="flex items-start space-x-reverse space-x-3">
+                                        <span class="bg-govBlue-100 text-govBlue-800 w-6 h-6 rounded-full flex items-center justify-center font-bold text-[10px] shrink-0">1</span>
+                                        <span class="pt-0.5">تطوير البرامج الأكاديمية والمهنية وفق متطلبات الثورة الصناعية الرابعة.</span>
+                                    </li>
+                                    <li class="flex items-start space-x-reverse space-x-3">
+                                        <span class="bg-govBlue-100 text-govBlue-800 w-6 h-6 rounded-full flex items-center justify-center font-bold text-[10px] shrink-0">2</span>
+                                        <span class="pt-0.5">تفعيل آليات الحوكمة لضمان كفاءة الأداء الإداري والمالي.</span>
+                                    </li>
+                                    <li class="flex items-start space-x-reverse space-x-3">
+                                        <span class="bg-govBlue-100 text-govBlue-800 w-6 h-6 rounded-full flex items-center justify-center font-bold text-[10px] shrink-0">3</span>
+                                        <span class="pt-0.5">بناء بيئة رقمية متكاملة تدعم اتخاذ القرار وتسهل الخدمات الجامعية.</span>
+                                    </li>
+                                </ul>
+                                <div class="mt-4 pt-4 border-t border-slate-100 flex items-center justify-between text-[11px] text-slate-500">
+                                    <span><i class="fa-solid fa-briefcase ml-1"></i> <strong>نوع النشاط :</strong> نشاط تعليمي، بحثى، وخدمة مجتمع (قطاع التعليم العالي الحكومي).</span>
+                                </div>
+                            </div>
+                        </div>
+
+                        <!-- Right block: HR Resource Allocation as Donut Chart (Figure 1) -->
+                        <div class="bg-white p-6 rounded-3xl shadow-sm border border-slate-100 flex flex-col justify-between">
+                            <div>
+                                <h3 class="font-bold text-slate-900 text-sm">توزيع القوى البشرية (الموارد البشرية)</h3>
+                                <p class="text-slate-500 text-[11px] mt-1">توزيع مرئي وقابل للتفاعل للأكاديميين والوظائف الإدارية بالكلية</p>
+                            </div>
+                            <div class="relative flex items-center justify-center my-4" style="height: 220px;">
+                                <canvas id="staffDonutChart"></canvas>
+                            </div>
+                            <div class="space-y-2 text-xs">
+                                <div class="flex items-center justify-between p-2.5 bg-sky-50 rounded-xl border border-sky-100">
+                                    <span class="font-bold text-govBlue-900">أعضاء هيئة التدريس</span>
+                                    <span class="font-extrabold">500 عضو</span>
+                                </div>
+                                <div class="flex items-center justify-between p-2.5 bg-amber-50 rounded-xl border border-amber-100">
+                                    <span class="font-bold text-amber-800">الجهاز الإداري (موظفاً)</span>
+                                    <span class="font-extrabold">370 موظفاً</span>
+                                </div>
+                                <div class="text-center text-[11px] text-slate-400 font-semibold pt-1">
+                                    الإجمالي الكلي للقوى البشرية: 870 فرداً
+                                </div>
+                            </div>
+                        </div>
+                    </div>
+
+                    <!-- Visual Organizational Hierarchy (Figure 2) -->
+                    <div class="bg-white p-6 rounded-3xl shadow-sm border border-slate-100">
+                        <h3 class="font-bold text-slate-900 text-sm pb-4 border-b border-slate-100 mb-6 flex items-center space-x-reverse space-x-2">
+                            <i class="fa-solid fa-sitemap text-govBlue-600"></i>
+                            <span>الهيكل التنظيمي العام:</span>
+                        </h3>
+                        <p class="text-xs text-slate-500 mb-6">يتبع الهيكل التنظيمي للكلية تسلسلاً هرمياً يعتمد على قانون تنظيم الجامعات، ويُنظم على النحو التالي:</p>
+                        
+                        <div class="grid grid-cols-1 md:grid-cols-4 gap-4">
+                            <!-- Level 1 -->
+                            <div class="org-node bg-slate-900 text-white p-5 rounded-2xl relative">
+                                <span class="absolute top-3 left-3 bg-govBlue-600 text-white text-[9px] px-2 py-0.5 rounded-full font-bold">المستوى الأول</span>
+                                <h5 class="font-bold text-xs mt-4">عميد الكلية</h5>
+                                <p class="text-[10px] text-slate-300 mt-1 leading-relaxed">رئيس مجلس الكلية والمسئول الأول عن التنفيذ.</p>
+                            </div>
+                            <!-- Level 2 -->
+                            <div class="org-node bg-govBlue-50 border border-govBlue-100 text-slate-900 p-5 rounded-2xl relative">
+                                <span class="absolute top-3 left-3 bg-govBlue-500 text-white text-[9px] px-2 py-0.5 rounded-full font-bold">المستوى الثاني</span>
+                                <h5 class="font-bold text-xs mt-4">وكلاء الكلية</h5>
+                                <p class="text-[10px] text-slate-600 mt-1 leading-relaxed">(وكيل شئون التعليم والطلاب، وكيل الدراسات العليا والبحوث، وكيل خدمة المجتمع وتنمية البيئة).</p>
+                            </div>
+                            <!-- Level 3 -->
+                            <div class="org-node bg-govBlue-50 border border-govBlue-100 text-slate-900 p-5 rounded-2xl relative">
+                                <span class="absolute top-3 left-3 bg-govBlue-500 text-white text-[9px] px-2 py-0.5 rounded-full font-bold">المستوى الثالث</span>
+                                <h5 class="font-bold text-xs mt-4">رؤساء الأقسام العلمية (13 قسماً تخصصياً)، ومدير عام الكلية.</h5>
+                                <p class="text-[10px] text-slate-600 mt-1 leading-relaxed">الإشراف المباشر على الأقسام العلمية والإدارات التنفيذية.</p>
+                            </div>
+                            <!-- Level 4 -->
+                            <div class="org-node bg-slate-50 border border-slate-100 text-slate-900 p-5 rounded-2xl relative">
+                                <span class="absolute top-3 left-3 bg-slate-500 text-white text-[9px] px-2 py-0.5 rounded-full font-bold">المستوى الرابع</span>
+                                <h5 class="font-bold text-xs mt-4">الوحدات الإدارية والنوعية</h5>
+                                <p class="text-[10px] text-slate-500 mt-1 leading-relaxed font-light">شئون الطلاب- الدراسات العليا- الوافدين- شئون العاملين- التربية العملية- المشتريات والمخازن- النشر العلمى- العلاقات الثقافية - شئون اعضاء هيئة التدريس- الاحصاء- القياس والتقويم- وحدة الدعم النفسى- الخزينة- وحدة تكنولوجيا المعلومات- وحدة ضمان الجودة- المكتبة- الإدارة المالية.</p>
+                            </div>
+                        </div>
+                    </div>
+
+                    <!-- Products / Services card list -->
+                    <div class="bg-white p-6 rounded-3xl shadow-sm border border-slate-100">
+                        <h3 class="font-bold text-slate-900 text-sm pb-4 border-b border-slate-100 mb-6 flex items-center space-x-reverse space-x-2">
+                            <i class="fa-solid fa-box-open text-govBlue-600"></i>
+                            <span>الخدمات/ المنتجات:</span>
+                        </h3>
+                        <div class="grid grid-cols-1 sm:grid-cols-2 lg:grid-cols-4 gap-4 text-xs">
+                            <div class="p-4 bg-slate-50 rounded-2xl border border-slate-100">
+                                <span class="font-bold text-govBlue-800 block mb-1">التعليم الأساسي</span>
+                                <p class="text-[11px] text-slate-600">منح درجات الليسانس والبكالوريوس</p>
+                            </div>
+                            <div class="p-4 bg-slate-50 rounded-2xl border border-slate-100">
+                                <span class="font-bold text-govBlue-800 block mb-1">الدراسات العليا</span>
+                                <p class="text-[11px] text-slate-600">برامج الدراسات العليا (دبلوم، ماجستير، دكتوراه)</p>
+                            </div>
+                            <div class="p-4 bg-slate-50 rounded-2xl border border-slate-100">
+                                <span class="font-bold text-govBlue-800 block mb-1">البحث العلمي</span>
+                                <p class="text-[11px] text-slate-600">الأبحاث العلمية في المجالات التربوية والنفسية</p>
+                            </div>
+                            <div class="p-4 bg-slate-50 rounded-2xl border border-slate-100">
+                                <span class="font-bold text-govBlue-800 block mb-1">الخدمة المجتمعية</span>
+                                <p class="text-[11px] text-slate-600">خدمات مراكز التميز والتدريب المهني للمعلمين</p>
+                            </div>
+                        </div>
+                    </div>
+                </section>
+
+                <!-- TAB 2: تحليل الوضع الحالي (SWOT Analysis) -->
+                <section id="swot-analysis" class="tab-content space-y-6">
+                    <div class="bg-white p-6 rounded-3xl shadow-sm border border-slate-100">
+                        <h3 class="font-bold text-slate-900 text-lg border-b border-slate-100 pb-3 mb-6">تحليل الوضع الحالي (SWOT Analysis)</h3>
+                        <p class="text-xs text-slate-500 mb-6">بناءً على المعطيات الراهنة لبيئة العمل، تم استخلاص التحليل التالي ومراجعته تفاعلياً:</p>
+
+                        <div class="grid grid-cols-1 md:grid-cols-2 gap-6">
+                            <!-- Strengths -->
+                            <div class="bg-emerald-50/40 p-6 rounded-3xl border border-emerald-100">
+                                <div class="flex items-center justify-between mb-4">
+                                    <h4 class="font-bold text-emerald-900 text-sm flex items-center space-x-reverse space-x-2">
+                                        <span class="bg-emerald-500 text-white w-6 h-6 rounded-full flex items-center justify-center font-extrabold text-xs">S</span>
+                                        <span>نقاط القوة (Strengths)</span>
+                                    </h4>
+                                    <span class="bg-emerald-100 text-emerald-800 text-[10px] px-2 py-0.5 rounded-full font-bold">بيئة داخلية</span>
+                                </div>
+                                <ul class="space-y-3 text-xs text-slate-700 leading-relaxed">
+                                    <li>• <strong class="text-emerald-950">ثراء الكادر الأكاديمي:</strong> وجود 500 عضو هيئة تدريس يمثلون قوة بحثية وعلمية ضخمة لدعم العملية التربوية.</li>
+                                    <li>• <strong class="text-emerald-950">التوجه الاستراتيجي الواضح:</strong> وضوح الرؤية والرسالة التي تركز على الريادة في إعداد المعلم والقيادات التربوية.</li>
+                                    <li>• <strong class="text-emerald-950">الشراكات الفعالة:</strong> وجود علاقات قوية مع وزارة التربية والتعليم والمدارس للتدريب الميداني.</li>
+                                </ul>
+                            </div>
+
+                            <!-- Weaknesses -->
+                            <div class="bg-rose-50/40 p-6 rounded-3xl border border-rose-100">
+                                <div class="flex items-center justify-between mb-4">
+                                    <h4 class="font-bold text-rose-900 text-sm flex items-center space-x-reverse space-x-2">
+                                        <span class="bg-rose-500 text-white w-6 h-6 rounded-full flex items-center justify-center font-extrabold text-xs">W</span>
+                                        <span>نقاط الضعف (Weaknesses)</span>
+                                    </h4>
+                                    <span class="bg-rose-100 text-rose-800 text-[10px] px-2 py-0.5 rounded-full font-bold">بيئة داخلية</span>
+                                </div>
+                                <ul class="space-y-3 text-xs text-slate-700 leading-relaxed">
+                                    <li>• <strong class="text-rose-950">تضخم الجهاز الإداري:</strong> وجود 370 موظفاً قد يؤدي في غياب التحول الرقمي الكامل إلى ترهل إداري وبطء في الإجراءات.</li>
+                                    <li>• <strong class="text-rose-950">تقادم بعض المناهج:</strong> الفجوة المحتملة بين بعض البرامج الدراسية وبين المتطلبات الرقمية المتسارعة لسوق العمل.</li>
+                                    <li>• <strong class="text-rose-950">الحاجة لتحديث البنية التحتية:</strong> تطلب المعامل والوسائل التعليمية استثمارات مستمرة لتواكب التطور التكنولوجي.</li>
+                                </ul>
+                            </div>
+
+                            <!-- Opportunities -->
+                            <div class="bg-sky-50/40 p-6 rounded-3xl border border-sky-100">
+                                <div class="flex items-center justify-between mb-4">
+                                    <h4 class="font-bold text-sky-900 text-sm flex items-center space-x-reverse space-x-2">
+                                        <span class="bg-sky-500 text-white w-6 h-6 rounded-full flex items-center justify-center font-extrabold text-xs">O</span>
+                                        <span>الفرص (Opportunities)</span>
+                                    </h4>
+                                    <span class="bg-sky-100 text-sky-800 text-[10px] px-2 py-0.5 rounded-full font-bold">بيئة خارجية</span>
+                                </div>
+                                <ul class="space-y-3 text-xs text-slate-700 leading-relaxed">
+                                    <li>• <strong class="text-sky-950">دعم الدولة للتحول الرقمي:</strong> استغلال التوجهات السياسية والمبادرات القومية لتطوير التعليم والحصول على الدعم الفني والمالي.</li>
+                                    <li>• <strong class="text-sky-950">سوق العمل الإقليمي:</strong> تزايد الطلب على مخرجات الكلية من المعلمين في الدول العربية والمؤسسات التعليمية الدولية.</li>
+                                    <li>• <strong class="text-sky-950">النمو المعرفي:</strong> إمكانية عقد شراكات دولية مع جامعات عالمية لتبادل الخبرات وتطوير البرامج.</li>
+                                </ul>
+                            </div>
+
+                            <!-- Threats -->
+                            <div class="bg-amber-50/40 p-6 rounded-3xl border border-amber-100">
+                                <div class="flex items-center justify-between mb-4">
+                                    <h4 class="font-bold text-amber-900 text-sm flex items-center space-x-reverse space-x-2">
+                                        <span class="bg-amber-500 text-white w-6 h-6 rounded-full flex items-center justify-center font-extrabold text-xs">T</span>
+                                        <span>التهديدات (Threats)</span>
+                                    </h4>
+                                    <span class="bg-amber-100 text-amber-800 text-[10px] px-2 py-0.5 rounded-full font-bold">بيئة خارجية</span>
+                                </div>
+                                <ul class="space-y-3 text-xs text-slate-700 leading-relaxed">
+                                    <li>• <strong class="text-amber-950">المنافسة:</strong> ظهور الجامعات الخاصة والأهلية التي تمتلك بنية تحتية رقمية حديثة وبرامج تعليمية مرنة.</li>
+                                    <li>• <strong class="text-amber-950">التسارع التكنولوجي:</strong> خطر تقادم المهارات التقليدية للمعلم أمام أدوات الذكاء الاصطناعي والتعليم الرقمي.</li>
+                                    <li>• <strong class="text-amber-950">تغير التشريعات:</strong> التقلبات السريعة في القوانين المنظمة للتعليم العالي أو شروط التوظيف في سوق العمل.</li>
+                                </ul>
+                            </div>
+                        </div>
+
+                        <!-- المشكلات الإدارية Section (Exactly as Doc) -->
+                        <div class="mt-8 p-6 bg-red-50 border border-red-100 rounded-3xl">
+                            <h4 class="font-bold text-red-950 text-sm flex items-center space-x-reverse space-x-2 mb-4">
+                                <i class="fa-solid fa-circle-exclamation text-red-600"></i>
+                                <span>المشكلات الإدارية</span>
+                            </h4>
+                            <div class="grid grid-cols-1 md:grid-cols-3 gap-4 text-xs text-slate-700">
+                                <div class="bg-white p-4 rounded-2xl border border-red-100 shadow-sm">
+                                    <strong class="text-red-900 block mb-2">البيروقراطية:</strong>
+                                    استمرار بعض التعاملات الورقية التي تعطل سرعة تقديم الخدمات للطلاب والخريجين.
+                                </div>
+                                <div class="bg-white p-4 rounded-2xl border border-red-100 shadow-sm">
+                                    <strong class="text-red-900 block mb-2">تداخل الاختصاصات:</strong>
+                                    احتمالية وجود تداخل في المهام الإدارية بين الأقسام المختلفة مما يعيق مبدأ المساءلة الواضحة.
+                                </div>
+                                <div class="bg-white p-4 rounded-2xl border border-red-100 shadow-sm">
+                                    <strong class="text-red-900 block mb-2">ضعف التواصل الرقمي:</strong>
+                                    الحاجة إلى قنوات تواصل إلكترونية أكثر فاعلية بين الإدارة والطلاب وأعضاء هيئة التدريس.
+                                </div>
+                            </div>
+                        </div>
+                    </div>
+                </section>
+
+                <!-- TAB 3: تقييم عناصر الحوكمة وآليات الرقابة -->
+                <section id="governance-evaluation" class="tab-content space-y-6">
+                    <div class="grid grid-cols-1 lg:grid-cols-3 gap-6">
+                        <!-- Left: Interactive Radar Chart of 7 Governance Principles -->
+                        <div class="lg:col-span-2 bg-white p-6 rounded-3xl shadow-sm border border-slate-100 flex flex-col justify-between">
+                            <div>
+                                <h3 class="font-bold text-slate-900 text-base">تقييم عناصر الحوكمة:</h3>
+                                <p class="text-xs text-slate-500 mt-1">رسم بياني راداري تفاعلي يقارن الوضع الحالي بالمستهدف في معايير الحوكمة السبعة للكلية</p>
+                            </div>
+                            <div class="relative flex items-center justify-center my-6" style="height: 380px;">
+                                <canvas id="governanceRadarChart"></canvas>
+                            </div>
+                            <div class="p-4 bg-govBlue-50 rounded-2xl border border-govBlue-100 text-[11px] text-govBlue-900">
+                                <i class="fa-solid fa-lightbulb ml-1"></i> يظهر الرادار بوضوح جاهزية الالتزام بالقوانين والمسؤولية، وحاجة الشفافية إلى دعم وتطوير مستمر.
+                            </div>
+                        </div>
+
+                        <!-- Right: Detailed Evaluation Text (Exact wording) -->
+                        <div class="bg-white p-6 rounded-3xl shadow-sm border border-slate-100 space-y-4">
+                            <h4 class="font-bold text-slate-900 text-sm pb-2 border-b border-slate-100">تفاصيل تقييم عناصر الحوكمة:</h4>
+                            
+                            <div class="space-y-3 overflow-y-auto max-h-[440px] pr-1 text-xs">
+                                <div class="p-3 bg-slate-50 rounded-xl border border-slate-100">
+                                    <strong class="text-govBlue-900 block">الشفافية:</strong>
+                                    <p class="text-slate-600 mt-1">مستوى جيد؛ يتم نشر الجداول الدراسية والنتائج إلكترونياً، مع الحاجة لزيادة الإفصاح عن الميزانيات التشغيلية للوحدات النوعية.</p>
+                                </div>
+                                <div class="p-3 bg-slate-50 rounded-xl border border-slate-100">
+                                    <strong class="text-govBlue-900 block">المساءلة:</strong>
+                                    <p class="text-slate-600 mt-1">قوية؛ حيث يلتزم عميد الكلية ورؤساء الأقسام بتقديم تقارير أداء دورية لمجلس الجامعة، وتفعيل آليات المحاسبة الإدارية وفق القانون.</p>
+                                </div>
+                                <div class="p-3 bg-slate-50 rounded-xl border border-slate-100">
+                                    <strong class="text-govBlue-900 block">المسؤولية:</strong>
+                                    <p class="text-slate-600 mt-1">التزام تام بالمسؤولية القانونية والمهنية تجاه حماية حقوق الطلاب وضمان عدالة توزيع الأعباء التدريسية على الـ 500 عضو هيئة تدريس.</p>
+                                </div>
+                                <div class="p-3 bg-slate-50 rounded-xl border border-slate-100">
+                                    <strong class="text-govBlue-900 block">العدالة:</strong>
+                                    <p class="text-slate-600 mt-1">يتم تطبيق مبدأ تكافؤ الفرص في الترقيات الأكاديمية والمنح البحثية، مع وجود آليات واضحة للتظلمات الأكاديمية والإدارية.</p>
+                                </div>
+                                <div class="p-3 bg-slate-50 rounded-xl border border-slate-100">
+                                    <strong class="text-govBlue-900 block">المشاركة:</strong>
+                                    <p class="text-slate-600 mt-1">تفعيل دور "اتحاد الطلاب" ومجالس الأقسام في صناعة القرار، مما يعزز من مفهوم "الإدارة التشاركية".</p>
+                                </div>
+                                <div class="p-3 bg-slate-50 rounded-xl border border-slate-100">
+                                    <strong class="text-govBlue-900 block">الرقابة الداخلية:</strong>
+                                    <p class="text-slate-600 mt-1">وجود وحدة ضمان الجودة والمراقب المالي، وهي وحدات تعمل على تدقيق العمليات قبل وبعد التنفيذ لضمان النزاهة.</p>
+                                </div>
+                                <div class="p-3 bg-slate-50 rounded-xl border border-slate-100">
+                                    <strong class="text-govBlue-900 block">الالتزام بالقوانين:</strong>
+                                    <p class="text-slate-600 mt-1">امتثال كامل للوائح المنظمة للتعليم العالي، مع ضرورة تحديث اللوائح الداخلية لتستوعب المتغيرات الرقمية الجديدة.</p>
+                                </div>
+                            </div>
+                        </div>
+                    </div>
+
+                    <!-- آليات الرقابة Section (Exact text) -->
+                    <div class="bg-white p-6 rounded-3xl shadow-sm border border-slate-100">
+                        <h4 class="font-bold text-slate-900 text-sm pb-4 border-b border-slate-100 mb-6 flex items-center space-x-reverse space-x-2">
+                            <i class="fa-solid fa-eye text-govBlue-600"></i>
+                            <span>آليات الرقابة</span>
+                        </h4>
+                        <div class="grid grid-cols-1 md:grid-cols-4 gap-4 text-xs text-slate-700">
+                            <div class="p-4 bg-emerald-50 rounded-2xl border border-emerald-100">
+                                <strong class="text-emerald-950 block mb-1">وحدة ضمان الجودة:</strong>
+                                التي تراقب مدى الالتزام بمعايير الأداء الأكاديمي والإداري.
+                            </div>
+                            <div class="p-4 bg-indigo-50 rounded-2xl border border-indigo-100">
+                                <strong class="text-indigo-950 block mb-1">ميثاق الشرف الأخلاقي:</strong>
+                                الذي ينظم السلوك المهني والنزاهة بين كافة أطراف المنظومة.
+                            </div>
+                            <div class="p-4 bg-sky-50 rounded-2xl border border-sky-100">
+                                <strong class="text-sky-950 block mb-1">الرقابة المالية والإدارية:</strong>
+                                التابعة للجامعة والتي تضمن الالتزام بالقوانين واللوائح المنظمة.
+                            </div>
+                            <div class="p-4 bg-slate-100 rounded-2xl border border-slate-200">
+                                <strong class="text-slate-900 block mb-1">الآليات الرقابية الإضافية:</strong>
+                                تفعيل منظومة الشكاوى الحكومية الموحدة وصناديق المقترحات، بالإضافة إلى الرقابة المباشرة من "الإدارة العامة للجامعة".
+                            </div>
+                        </div>
+                    </div>
+                </section>
+
+                <!-- TAB 4: تقييم أبعاد التحول الرقمي والأدوات المطلوبة -->
+                <section id="digital-transformation" class="tab-content space-y-6">
+                    <div class="grid grid-cols-1 lg:grid-cols-3 gap-6">
+                        <!-- Horizontal Bar progress comparison of current status of transformation -->
+                        <div class="lg:col-span-2 bg-white p-6 rounded-3xl shadow-sm border border-slate-100 flex flex-col justify-between">
+                            <div>
+                                <h3 class="font-bold text-slate-900 text-base">تقييم أبعاد التحول الرقمي:</h3>
+                                <p class="text-xs text-slate-500 mt-1">رسم بياني يوضح تقييم الجاهزية الرقمية للمستويات والأبعاد الخمسة في الكلية</p>
+                            </div>
+                            <div class="relative flex items-center justify-center my-6" style="height: 350px;">
+                                <canvas id="digitalDimensionsChart"></canvas>
+                            </div>
+                        </div>
+
+                        <!-- Right: Detailed Text for Digital Dimensions (Exact match) -->
+                        <div class="bg-white p-6 rounded-3xl shadow-sm border border-slate-100 space-y-4">
+                            <h4 class="font-bold text-slate-900 text-sm pb-2 border-b border-slate-100">تفاصيل تقييم التحول الرقمي:</h4>
+                            
+                            <div class="space-y-3 overflow-y-auto max-h-[440px] pr-1 text-xs">
+                                <div class="p-3 bg-slate-50 rounded-xl border border-slate-100">
+                                    <strong class="text-govBlue-900 block">الخدمات الرقمية:</strong>
+                                    <p class="text-slate-500 mt-1 font-semibold">الوضع الحالي: تمتلك الكلية منصات للتعلم الإلكتروني (مثل Microsoft Teams أو Moodle) لخدمة الطلاب، بالإضافة إلى نظام تسجيل النتائج والجداول إلكترونياً.</p>
+                                    <p class="text-slate-600 mt-1">التقييم: جيدة، ولكنها تحتاج لتوسيع لتشمل خدمات الخريجين والتدريب الميداني رقمياً بالكامل، تماشياً مع هدف الكلية في "مواكبة متطلبات العصر".</p>
+                                </div>
+                                <div class="p-3 bg-slate-50 rounded-xl border border-slate-100">
+                                    <strong class="text-govBlue-900 block">الأمن السيبراني (Cybersecurity):</strong>
+                                    <p class="text-slate-500 mt-1 font-semibold">الوضع الحالي: تعتمد الكلية على البنية التحتية لمركز المعلومات بجامعة الإسكندرية لحماية بيانات الـ 500 عضو هيئة تدريس والـ 370 موظفاً، بالإضافة لبيانات آلاف الطلاب.</p>
+                                    <p class="text-slate-600 mt-1">التقييم : متوسطة إلى جيدة، وتتطلب تحديثاً مستمراً لبروتوكولات حماية الأبحاث العلمية وبيانات ممارسات "إدارة الجودة الشاملة" من الاختراقات.</p>
+                                </div>
+                                <div class="p-3 bg-slate-50 rounded-xl border border-slate-100">
+                                    <strong class="text-govBlue-900 block">الأرشفة الإلكترونية:</strong>
+                                    <p class="text-slate-500 mt-1 font-semibold">الوضع الحالي: هناك توجه واضح نحو الأرشفة الإلكترونية، لكن لا تزال بعض العمليات الإدارية تعتمد على الورق (البيروقراطية التي رصدناها في SWOT).</p>
+                                    <p class="text-slate-600 mt-1">التقييم : في مرحلة انتقالية؛ حيث تسعى الكلية لتحويل "إعداد المعلم والبحث العلمي" ليكون رقمياً بالكامل وفق هدفها الاستراتيجي الثامن.</p>
+                                </div>
+                                <div class="p-3 bg-slate-50 rounded-xl border border-slate-100">
+                                    <strong class="text-govBlue-900 block">سرعة الخدمات:</strong>
+                                    <p class="text-slate-500 mt-1 font-semibold">الوضع الحالي: التحول الرقمي ساهم في تسريع استخراج الشهادات وإعلان النتائج مقارنة بالنظام الورقي القديم.</p>
+                                    <p class="text-slate-600 mt-1">التقييم: جيدة، ولكن يمكن تحسينها من خلال تقليل التدخل البشري في مراجعة البيانات الإدارية للموظفين والطلاب.</p>
+                                </div>
+                                <div class="p-3 bg-slate-50 rounded-xl border border-slate-100">
+                                    <strong class="text-govBlue-900 block">جودة البيانات :</strong>
+                                    <p class="text-slate-500 mt-1 font-semibold">الوضع الحالي: دقة البيانات المتعلقة بأعضاء هيئة التدريس والموظفين (العدد الإجمالي 870) والطلاب تعتبر مرتفعة بفضل الأنظمة المركزية للجامعة.</p>
+                                    <p class="text-slate-600 mt-1">التقييم: مرتفعة، وتعد ركيزة أساسية لتحقيق "المساءلة والشفافية" المطلوبة في الحوكمة؛ فدقة البيانات تعني عدالة في توزيع المهام والتقييم.</p>
+                                </div>
+                            </div>
+                        </div>
+                    </div>
+
+                    <!-- الأدوات المطلوبة (Exactly as Doc) -->
+                    <div class="bg-white p-6 rounded-3xl shadow-sm border border-slate-100">
+                        <h4 class="font-bold text-slate-900 text-sm pb-4 border-b border-slate-100 mb-6 flex items-center space-x-reverse space-x-2">
+                            <i class="fa-solid fa-wrench text-govBlue-600"></i>
+                            <span>الأدوات المطلوبة</span>
+                        </h4>
+                        <div class="grid grid-cols-1 md:grid-cols-4 gap-4 text-xs text-slate-700">
+                            <div class="p-4 bg-sky-50 rounded-2xl border border-sky-100">
+                                <strong class="text-sky-950 block mb-1">منصة رقمية موحدة:</strong>
+                                لإدارة كافة شئونن الطلاب والموظفين وأعضاء هيئة التدريس (ERP System).
+                            </div>
+                            <div class="p-4 bg-emerald-50 rounded-2xl border border-emerald-100">
+                                <strong class="text-emerald-950 block mb-1">برامج تدريبية مستمرة:</strong>
+                                لرفع الكفاءة الرقمية للعاملين لمواكبة التحول الرقمي.
+                            </div>
+                            <div class="p-4 bg-rose-50 rounded-2xl border border-rose-100">
+                                <strong class="text-rose-950 block mb-1">أنظمة أمن سيبراني:</strong>
+                                متطورة لحماية قواعد البيانات والأبحاث العلمية الحساسة.
+                            </div>
+                            <div class="p-4 bg-slate-100 rounded-2xl border border-slate-200">
+                                <strong class="text-slate-900 block mb-1">أدوات تحليل البيانات (Dashboard):</strong>
+                                لدعم اتخاذ القرار بناءً على مؤشرات أداء (KPIs) دقيقة.
+                            </div>
+                        </div>
+                    </div>
+                </section>
+
+                <!-- TAB 5: تحليل أصحاب المصلحة (Stakeholder Matrix) -->
+                <section id="stakeholders" class="tab-content space-y-6">
+                    <div class="bg-white p-6 rounded-3xl shadow-sm border border-slate-100">
+                        <h3 class="font-bold text-slate-900 text-lg border-b border-slate-100 pb-3 mb-4">تحليل أصحاب المصلحة (Stakeholder Matrix)</h3>
+                        <p class="text-xs text-slate-500 mb-6">يتم تصنيف أصحاب المصلحة وفقاً لمدى تأثيرهم واهتمامهم بالتحول المؤسسي وتفاعلاتهم الاستراتيجية:</p>
+
+                        <!-- Stakeholder visual 2x2 Quadrant -->
+                        <div class="grid grid-cols-1 md:grid-cols-2 gap-6">
+                            
+                            <!-- High Influence, High Interest -->
+                            <div class="bg-emerald-50/50 p-6 rounded-3xl border border-emerald-100 space-y-3">
+                                <span class="bg-emerald-600 text-white text-[10px] font-bold px-2.5 py-1 rounded-full uppercase">اشراك فعال (مرتفع التأثير / مرتفع الاهتمام)</span>
+                                <div class="bg-white p-4 rounded-2xl border border-emerald-200/50 shadow-sm text-xs space-y-2">
+                                    <strong class="text-emerald-950 block text-sm">الطلاب</strong>
+                                    <p class="text-slate-600 font-semibold leading-relaxed">الإجراء الاستراتيجي: اشراك فعال: توفير منصات تفاعلية ودمجهم في تقييم جودة الخدمات.</p>
+                                </div>
+                                <div class="bg-white p-4 rounded-2xl border border-emerald-200/50 shadow-sm text-xs space-y-2">
+                                    <strong class="text-emerald-950 block text-sm">أعضاء هيئة التدريس</strong>
+                                    <p class="text-slate-600 font-semibold leading-relaxed">الإجراء الاستراتيجي: اشراك فعال: تدريبهم على أدوات الحوكمة والرقمنة لضمان استمرارية التطوير.</p>
+                                </div>
+                            </div>
+
+                            <!-- High Influence, Medium Interest -->
+                            <div class="bg-indigo-50/50 p-6 rounded-3xl border border-indigo-100 space-y-3">
+                                <span class="bg-indigo-600 text-white text-[10px] font-bold px-2.5 py-1 rounded-full uppercase">إرضاء / إبقاء على اطلاع (مرتفع التأثير / متوسط الاهتمام)</span>
+                                <div class="bg-white p-4 rounded-2xl border border-indigo-200/50 shadow-sm text-xs space-y-2">
+                                    <strong class="text-indigo-950 block text-sm">الإدارة الجامعية</strong>
+                                    <p class="text-slate-600 font-semibold leading-relaxed">الإجراء الاستراتيجي: ارضاء: تقديم تقارير دورية حول مستويات الامتثال ومعدلات الإنجاز.</p>
+                                </div>
+                                <div class="bg-white p-4 rounded-2xl border border-indigo-200/50 shadow-sm text-xs space-y-2">
+                                    <strong class="text-indigo-950 block text-sm">وزارة التعليم العالي</strong>
+                                    <p class="text-slate-600 font-semibold leading-relaxed">الإجراء الاستراتيجي: ابقاء على اطلاع: الالتزام باللوائح القومية والمعايير الموحدة للرقمنة.</p>
+                                </div>
+                            </div>
+
+                            <!-- Medium Influence, High Interest -->
+                            <div class="bg-sky-50/50 p-6 rounded-3xl border border-sky-100 space-y-3 md:col-span-2">
+                                <span class="bg-sky-600 text-white text-[10px] font-bold px-2.5 py-1 rounded-full uppercase">مراقبة ومتابعة (متوسط التأثير / مرتفع الاهتمام)</span>
+                                <div class="bg-white p-4 rounded-2xl border border-sky-200/50 shadow-sm text-xs space-y-2">
+                                    <strong class="text-sky-950 block text-sm">جهات الاعتماد والجودة</strong>
+                                    <p class="text-slate-600 font-semibold leading-relaxed">الإجراء الاستراتيجي: مراقبة: ضمان مطابقة العمليات المؤسسية لمعايير الجودة المحلية والدولية.</p>
+                                </div>
+                            </div>
+                        </div>
+                    </div>
+                </section>
+
+                <!-- TAB 6: تحليل المخاطر (Risk Matrix) -->
+                <section id="risk-matrix" class="tab-content space-y-6">
+                    <div class="bg-white p-6 rounded-3xl shadow-sm border border-slate-100">
+                        <h3 class="font-bold text-slate-900 text-lg border-b border-slate-100 pb-3 mb-6">تحليل المخاطر (Risk Matrix)</h3>
+                        
+                        <!-- Heatmap table and description -->
+                        <div class="grid grid-cols-1 lg:grid-cols-3 gap-6">
+                            <!-- 2D matrix layout of Risks -->
+                            <div class="lg:col-span-2 space-y-4">
+                                <h4 class="font-bold text-slate-800 text-xs flex items-center space-x-reverse space-x-2">
+                                    <i class="fa-solid fa-table-cells text-red-600"></i>
+                                    <span>مصفوفة توزيع المخاطر وتقييم مستوياتها:</span>
+                                </h4>
+                                <div class="overflow-x-auto rounded-2xl border border-slate-100 shadow-sm">
+                                    <table class="w-full text-right border-collapse text-xs">
+                                        <thead>
+                                            <tr class="bg-slate-100 text-slate-700 font-bold">
+                                                <th class="p-3">الخطر</th>
+                                                <th class="p-3">الاحتمالية</th>
+                                                <th class="p-3">التأثير</th>
+                                                <th class="p-3">كيفية تقليل الخطر</th>
+                                            </tr>
+                                        </thead>
+                                        <tbody class="divide-y divide-slate-100">
+                                            <tr class="hover:bg-slate-50">
+                                                <td class="p-3 font-semibold text-rose-900">المخاطر الفنية</td>
+                                                <td class="p-3 text-amber-700 font-bold">متوسط</td>
+                                                <td class="p-3 text-red-600 font-bold">مرتفع</td>
+                                                <td class="p-3 text-slate-600">تحديث البنية التحتية للخوادم، تفعيل أنظمة النسخ الاحتياطي التلقائي، واستخدام تقنيات تشفير متطورة.</td>
+                                            </tr>
+                                            <tr class="hover:bg-slate-50">
+                                                <td class="p-3 font-semibold text-rose-900">مخاطر السمعة</td>
+                                                <td class="p-3 text-amber-700 font-bold">متوسط</td>
+                                                <td class="p-3 text-red-600 font-bold">مرتفع</td>
+                                                <td class="p-3 text-slate-600">التحديث الدوري للمناهج لتناسب سوق العمل، وتفعيل "ميثاق الشرف الأخلاقي" لضمان جودة الأداء الأكاديمي.</td>
+                                            </tr>
+                                            <tr class="hover:bg-slate-50">
+                                                <td class="p-3 font-semibold text-rose-900">مخاطر الفساد</td>
+                                                <td class="p-3 text-emerald-700 font-bold">منخفض</td>
+                                                <td class="p-3 text-red-600 font-bold">مرتفع</td>
+                                                <td class="p-3 text-slate-600">رقمنة كافة العمليات الإدارية لتقليل التدخل البشري، ونشر معايير واضحة للتقييم والترقيات لتعزيز الشفافية.</td>
+                                            </tr>
+                                            <tr class="hover:bg-slate-50">
+                                                <td class="p-3 font-semibold text-rose-900">المخاطر المالية</td>
+                                                <td class="p-3 text-amber-700 font-bold">متوسط</td>
+                                                <td class="p-3 text-red-600 font-bold">مرتفع</td>
+                                                <td class="p-3 text-slate-600">تنويع مصادر الدخل عبر توسيع الخدمات الاستشارية والبحثية المدفوعة للمجتمع، وعقد شراكات مع شركات التكنولوجيا.</td>
+                                            </tr>
+                                            <tr class="hover:bg-slate-50">
+                                                <td class="p-3 font-semibold text-rose-900">مخاطر التشغيل</td>
+                                                <td class="p-3 text-red-600 font-bold">مرتفع</td>
+                                                <td class="p-3 text-amber-600 font-bold">متوسط</td>
+                                                <td class="p-3 text-slate-600">تنفيذ برامج تدريبية مكثفة للعاملين، وربط نظام الحوافز بمدى النجاح في استخدام الأدوات الرقمية والالتزام بالحوكمة.</td>
+                                            </tr>
+                                        </tbody>
+                                    </table>
+                                </div>
+                            </div>
+
+                            <!-- Visual risk description with exact match of document definitions -->
+                            <div class="space-y-4">
+                                <h4 class="font-bold text-slate-800 text-xs flex items-center space-x-reverse space-x-2">
+                                    <i class="fa-solid fa-triangle-exclamation text-rose-500"></i>
+                                    <span>التعريفات والمخاطر الموصوفة:</span>
+                                </h4>
+                                <div class="space-y-2 text-[11px] leading-relaxed text-slate-600 overflow-y-auto max-h-[350px]">
+                                    <div class="p-3 bg-red-50 rounded-xl border border-red-100">
+                                        <strong class="text-red-950 block">خطر فني:</strong>
+                                        تعطل منصات التعلم الإلكتروني أو اختراق قواعد بيانات الـ 870 موظفاً وعضواً والآلاف من الطلاب.
+                                    </div>
+                                    <div class="p-3 bg-red-50 rounded-xl border border-red-100">
+                                        <strong class="text-red-950 block">خطر السمعة:</strong>
+                                        تراجع مستوى الخريجين أو الأبحاث مقارنة بالمنافسين (مثل جامعة عين شمس).
+                                    </div>
+                                    <div class="p-3 bg-red-50 rounded-xl border border-red-100">
+                                        <strong class="text-red-950 block">خطر الفساد:</strong>
+                                        غياب الشفافية في التعيينات، توزيع الحوافز، أو رصد درجات الطلاب.
+                                    </div>
+                                    <div class="p-3 bg-red-50 rounded-xl border border-red-100">
+                                        <strong class="text-red-950 block">خطر مالي:</strong>
+                                        عجز الميزانية عن تغطية تكاليف "التحول الرقمي" أو صيانة الأنظمة التقنية الحديثة.
+                                    </div>
+                                    <div class="p-3 bg-red-50 rounded-xl border border-red-100">
+                                        <strong class="text-red-950 block">خطر تشغيلي:</strong>
+                                        مقاومة التغيير من قبل الكادر الإداري (370 موظفاً) أو البيروقراطية التي تعطل العمل.
+                                    </div>
+                                </div>
+                            </div>
+                        </div>
+                    </div>
+                </section>
+
+                <!-- TAB 7: مؤشرات الأداء الرئيسية (KPIs) -->
+                <section id="kpis" class="tab-content space-y-6">
+                    <div class="bg-white p-6 rounded-3xl shadow-sm border border-slate-100">
+                        <h3 class="font-bold text-slate-900 text-lg border-b border-slate-100 pb-3 mb-6">مؤشرات الأداء الرئيسية (KPIs)</h3>
+                        
+                        <div class="grid grid-cols-1 lg:grid-cols-3 gap-6">
+                            <!-- Graphical bar comparison Chart representing Current vs Target status -->
+                            <div class="lg:col-span-2 flex flex-col justify-between">
+                                <h4 class="font-bold text-slate-800 text-xs flex items-center space-x-reverse space-x-2">
+                                    <i class="fa-solid fa-chart-column text-govBlue-600"></i>
+                                    <span>مقارنة الوضع الحالي بالمستهدف السنوي:</span>
+                                </h4>
+                                <div class="relative flex items-center justify-center my-4" style="height: 380px;">
+                                    <canvas id="kpisComparisonChart"></canvas>
+                                </div>
+                            </div>
+
+                            <!-- Full indicators table of the document -->
+                            <div class="space-y-4">
+                                <h4 class="font-bold text-slate-800 text-xs flex items-center space-x-reverse space-x-2">
+                                    <i class="fa-solid fa-table-list text-govBlue-600"></i>
+                                    <span>جدول المؤشرات بالتفصيل:</span>
+                                </h4>
+                                <div class="overflow-y-auto max-h-[380px] text-[11px] border border-slate-100 rounded-2xl shadow-sm">
+                                    <table class="w-full text-right border-collapse">
+                                        <thead>
+                                            <tr class="bg-slate-100 text-slate-700 font-bold sticky top-0">
+                                                <th class="p-2.5">المؤشر</th>
+                                                <th class="p-2.5 text-center">الوضع الحالي</th>
+                                                <th class="p-2.5 text-center">المستهدف</th>
+                                            </tr>
+                                        </thead>
+                                        <tbody class="divide-y divide-slate-100">
+                                            <tr class="hover:bg-slate-50">
+                                                <td class="p-2">مستوى الشفافية</td>
+                                                <td class="p-2 text-center text-amber-700 font-bold">60%</td>
+                                                <td class="p-2 text-center text-emerald-600 font-bold">90%</td>
+                                            </tr>
+                                            <tr class="hover:bg-slate-50">
+                                                <td class="p-2">نسبة الالتزام بالسياسات</td>
+                                                <td class="p-2 text-center text-amber-700 font-bold">70%</td>
+                                                <td class="p-2 text-center text-emerald-600 font-bold">100%</td>
+                                            </tr>
+                                            <tr class="hover:bg-slate-50">
+                                                <td class="p-2">سرعة إنجاز المعاملات</td>
+                                                <td class="p-2 text-center text-amber-700 font-bold">5 أيام</td>
+                                                <td class="p-2 text-center text-emerald-600 font-bold">24-48 ساعة</td>
+                                            </tr>
+                                            <tr class="hover:bg-slate-50">
+                                                <td class="p-2">رضا أصحاب المصالح</td>
+                                                <td class="p-2 text-center text-amber-700 font-bold">65%</td>
+                                                <td class="p-2 text-center text-emerald-600 font-bold">90%</td>
+                                            </tr>
+                                            <tr class="hover:bg-slate-50">
+                                                <td class="p-2">نسبة التحول الرقمى</td>
+                                                <td class="p-2 text-center text-amber-700 font-bold">35%</td>
+                                                <td class="p-2 text-center text-emerald-600 font-bold">100%</td>
+                                            </tr>
+                                            <tr class="hover:bg-slate-50">
+                                                <td class="p-2">دقة البيانات وجودتها</td>
+                                                <td class="p-2 text-center text-amber-700 font-bold">75%</td>
+                                                <td class="p-2 text-center text-emerald-600 font-bold">98%</td>
+                                            </tr>
+                                            <tr class="hover:bg-slate-50">
+                                                <td class="p-2">كفاءة الخدمات</td>
+                                                <td class="p-2 text-center text-amber-700 font-bold">40%</td>
+                                                <td class="p-2 text-center text-emerald-600 font-bold">85%</td>
+                                            </tr>
+                                            <tr class="hover:bg-slate-50">
+                                                <td class="p-2">عدد الشكاوى ونسب حلها</td>
+                                                <td class="p-2 text-center text-amber-700 font-bold">55%</td>
+                                                <td class="p-2 text-center text-emerald-600 font-bold">95%</td>
+                                            </tr>
+                                            <tr class="hover:bg-slate-50">
+                                                <td class="p-2">نسبة التدريب والتطوير</td>
+                                                <td class="p-2 text-center text-amber-700 font-bold">30%</td>
+                                                <td class="p-2 text-center text-emerald-600 font-bold">80%</td>
+                                            </tr>
+                                            <tr class="hover:bg-slate-50">
+                                                <td class="p-2">مستوى الأمن السيبراني</td>
+                                                <td class="p-2 text-center text-amber-700 font-bold">50%</td>
+                                                <td class="p-2 text-center text-emerald-600 font-bold">90%</td>
+                                            </tr>
+                                        </tbody>
+                                    </table>
+                                </div>
+                            </div>
+                        </div>
+                    </div>
+                </section>
+
+                <!-- TAB 8: المقارنة المرجعية (Benchmarking) -->
+                <section id="benchmarking" class="tab-content space-y-6">
+                    <div class="bg-white p-6 rounded-3xl shadow-sm border border-slate-100">
+                        <h3 class="font-bold text-slate-900 text-lg border-b border-slate-100 pb-3 mb-6">المقارنة المرجعية (Benchmarking): مقارنة مع كلية التربية جامعة / عين شمس</h3>
+                        
+                        <div class="grid grid-cols-1 lg:grid-cols-3 gap-6">
+                            <!-- Grouped horizontal bar charts comparing Alexandria with Ain Shams on 4 indices -->
+                            <div class="lg:col-span-2 flex flex-col justify-between">
+                                <h4 class="font-bold text-slate-800 text-xs flex items-center space-x-reverse space-x-2">
+                                    <i class="fa-solid fa-chart-gantt text-govBlue-600"></i>
+                                    <span>مقارنة المحاور الأربعة الكبرى:</span>
+                                </h4>
+                                <div class="relative flex items-center justify-center my-4" style="height: 380px;">
+                                    <canvas id="benchmarkingChart"></canvas>
+                                </div>
+                            </div>
+
+                            <!-- Explanatory cards matching document content exactly -->
+                            <div class="space-y-4 text-xs">
+                                <h4 class="font-bold text-slate-800 text-xs flex items-center space-x-reverse space-x-2">
+                                    <i class="fa-solid fa-magnifying-glass-chart text-govBlue-600"></i>
+                                    <span>ملاحظات تحليل الفجوة والهدف:</span>
+                                </h4>
+                                <div class="space-y-3 overflow-y-auto max-h-[380px] pr-1">
+                                    <div class="p-3 bg-slate-50 rounded-xl border border-slate-100">
+                                        <strong class="text-govBlue-900 block mb-1">الأداء (Performance):</strong>
+                                        <p class="text-slate-500 font-semibold mb-1">عين شمس: تُعد من أوائل الكليات التي حصلت على اعتماد الهيئة القومية لضمان جودة التعليم والاعتماد لمعظم برامجها، ولديها تصنيفات متقدمة في البحث التربوي.</p>
+                                        <p class="text-slate-600">الفجوة/الهدف: يمكن لكلية التربية جامعة الاسكندرية الاستفادة من تجربة تربية عين شمس في سرعة الحصول على الاعتماد البرامجي لكافة الأقسام العلمية.</p>
+                                    </div>
+                                    <div class="p-3 bg-slate-50 rounded-xl border border-slate-100">
+                                        <strong class="text-govBlue-900 block mb-1">العمليات (Processes):</strong>
+                                        <p class="text-slate-500 font-semibold mb-1">تربية عين شمس: تمتلك دورة عمل إدارية متطورة في مراكز التميز والتدريب المهني للمعلمين، مع نظام متابعة دقيق للخريجين في سوق العمل.</p>
+                                        <p class="text-slate-600">الفجوة/الهدف: تطوير عمليات "الخدمات الاستشارية" في تربية الإسكندرية لتصبح بنفس كفاءة وسرعة تربية عين شمس.</p>
+                                    </div>
+                                    <div class="p-3 bg-slate-50 rounded-xl border border-slate-100">
+                                        <strong class="text-govBlue-900 block mb-1">التقنيات (Technologies):</strong>
+                                        <p class="text-slate-500 font-semibold mb-1">عين شمس: توسعت بشكل كبير في إنشاء بنوك الأسئلة الإلكترونية ومراكز الاختبارات الرقمية الموحدة، وقطعت شوطاً في رقمنة ملفات الـ "بورتفوليو" للطلاب.</p>
+                                        <p class="text-slate-600">الفجوة/الهدف: استلهام هذه التقنيات لتحقيق هدف تربية الاسكندرية في "دمج التكنولوجيا في إعداد المعلم" وتقليص الاعتماد على الورق.</p>
+                                    </div>
+                                    <div class="p-3 bg-slate-50 rounded-xl border border-slate-100">
+                                        <strong class="text-govBlue-900 block mb-1">الحوكمة (Governance):</strong>
+                                        <p class="text-slate-500 font-semibold mb-1">عين شمس: تتميز بشفافية عالية في نشر التقارير السنوية للأداء المالي والإداري على موقعها الإلكتروني، مع وجود نظام مفعّل لتلقي ومعالجة الشكاوى إلكترونياً.</p>
+                                        <p class="text-slate-600">الفجوة/الهدف: تعزيز عنصر "الشفافية" و"المساءلة" في الإسكندرية من خلال تبني نماذج تقارير الأداء المفتوحة.</p>
+                                    </div>
+                                </div>
+                            </div>
+                        </div>
+                    </div>
+                </section>
+
+                <!-- TAB 9: التوصيات وخطة التطوير -->
+                <section id="recommendations" class="tab-content space-y-6">
+                    <div class="bg-white p-6 rounded-3xl shadow-sm border border-slate-100">
+                        <h3 class="font-bold text-slate-900 text-lg border-b border-slate-100 pb-3 mb-6">التوصيات وخطة التطوير:</h3>
+                        <p class="text-xs text-slate-500 mb-6">لتعزيز كفاءة المؤسسة، نوصي بتبني الحزمة التطويرية التالية المتضمنة في الهرم الاستراتيجي للمشروع:</p>
+
+                        <div class="grid grid-cols-1 md:grid-cols-4 gap-6">
+                            <div class="p-5 bg-gradient-to-br from-slate-50 to-slate-100/30 rounded-2xl border border-slate-200/60 shadow-sm flex flex-col justify-between">
+                                <div>
+                                    <span class="bg-govBlue-100 text-govBlue-800 text-[10px] font-bold px-2.5 py-1 rounded-full uppercase">01. إداري</span>
+                                    <h4 class="font-bold text-xs text-slate-900 mt-4">حلول إدارية</h4>
+                                    <p class="text-[11px] text-slate-600 mt-2 leading-relaxed">تبني هيكل تنظيمي "مرن" يقلص المستويات الإدارية ويعزز من سرعة اتخاذ القرار الرقمي.</p>
+                                </div>
+                            </div>
+
+                            <div class="p-5 bg-gradient-to-br from-slate-50 to-slate-100/30 rounded-2xl border border-slate-200/60 shadow-sm flex flex-col justify-between">
+                                <div>
+                                    <span class="bg-govBlue-100 text-govBlue-800 text-[10px] font-bold px-2.5 py-1 rounded-full uppercase">02. تقني</span>
+                                    <h4 class="font-bold text-xs text-slate-900 mt-4">تحسينات تقنية</h4>
+                                    <p class="text-[11px] text-slate-600 mt-2 leading-relaxed">إنشاء "سحابة خاصة" (Private Cloud) للكلية لضمان سرية البيانات وزيادة سرعة استجابة الأنظمة.</p>
+                                </div>
+                            </div>
+
+                            <div class="p-5 bg-gradient-to-br from-slate-50 to-slate-100/30 rounded-2xl border border-slate-200/60 shadow-sm flex flex-col justify-between">
+                                <div>
+                                    <span class="bg-govBlue-100 text-govBlue-800 text-[10px] font-bold px-2.5 py-1 rounded-full uppercase">03. سياسات</span>
+                                    <h4 class="font-bold text-xs text-slate-900 mt-4">سياسات حوكمة</h4>
+                                    <p class="text-[11px] text-slate-600 mt-2 leading-relaxed">صياغة "دليل إجراءات الحوكمة الرقمية" وتعميمه على كافة الأقسام العلمية والإدارية.</p>
+                                </div>
+                            </div>
+
+                            <div class="p-5 bg-gradient-to-br from-slate-50 to-slate-100/30 rounded-2xl border border-slate-200/60 shadow-sm flex flex-col justify-between">
+                                <div>
+                                    <span class="bg-govBlue-100 text-govBlue-800 text-[10px] font-bold px-2.5 py-1 rounded-full uppercase">04. رقابي</span>
+                                    <h4 class="font-bold text-xs text-slate-900 mt-4">أدوات رقابية</h4>
+                                    <p class="text-[11px] text-slate-600 mt-2 leading-relaxed">تفعيل "التدقيق الإلكتروني اللحظي" (Real-time Auditing) لمراقبة التحصيلات المالية وحركات البيانات الحساسة.</p>
+                                </div>
+                            </div>
+                        </div>
+
+                        <div class="mt-8 p-6 bg-govBlue-900 text-white rounded-3xl relative overflow-hidden flex flex-col md:flex-row md:items-center justify-between gap-4">
+                            <div class="absolute -right-10 -top-10 opacity-10 text-white">
+                                <i class="fa-solid fa-building-columns text-[120px]"></i>
+                            </div>
+                            <div>
+                                <h4 class="font-bold text-sm">الرؤية الاستراتيجية المتكاملة لتطوير المؤسسة التعليمية</h4>
+                                <p class="text-xs text-govBlue-100 mt-1.5 font-light leading-relaxed max-w-2xl">
+                                    الرابط المباشر بين التشخيص الحالي للواقع (SWOT) وخارطة الطريق المستهدفة للتحول الرقمي والرقابة لتقديم الخدمات الأكاديمية والبحثية بكفاءة عالية وسرعة فائقة تضاهي المعايير المتبعة عالمياً.
+                                </p>
+                            </div>
+                        </div>
+                    </div>
+                </section>
+
+            </div>
+        </main>
+    </div>
+
+    <!-- Scripts for UI interactions and Charts -->
+    <script>
+        // Tab switcher script
+        function switchTab(tabId) {
+            const contents = document.querySelectorAll('.tab-content');
+            contents.forEach(content => content.classList.remove('active'));
+
+            const buttons = document.querySelectorAll('.tab-btn');
+            buttons.forEach(btn => {
+                btn.classList.remove('bg-govBlue-800', 'text-white', 'font-semibold');
+                btn.classList.add('text-govBlue-100');
+            });
+
+            const activeTab = document.getElementById(tabId);
+            if (activeTab) {
+                activeTab.classList.add('active');
+            }
+
+            const activeBtn = document.getElementById('btn-' + tabId);
+            if (activeBtn) {
+                activeBtn.classList.add('bg-govBlue-800', 'text-white', 'font-semibold');
+                activeBtn.classList.remove('text-govBlue-100');
+            }
+        }
+
+        Chart.defaults.font.family = 'Cairo';
+
+        document.addEventListener('DOMContentLoaded', function () {
+            
+            // 1. Human Resources (Staff Allocation Donut Chart)
+            const staffCtx = document.getElementById('staffDonutChart').getContext('2d');
+            new Chart(staffCtx, {
+                type: 'doughnut',
+                data: {
+                    labels: ['أعضاء هيئة التدريس', 'الجهاز الإداري (موظفاً)'],
+                    datasets: [{
+                        data: [500, 370],
+                        backgroundColor: ['#0284c7', '#f59e0b'],
+                        borderWidth: 3,
+                        borderColor: '#ffffff',
+                        hoverOffset: 4
+                    }]
+                },
+                options: {
+                    responsive: true,
+                    maintainAspectRatio: false,
+                    plugins: {
+                        legend: {
+                            position: 'bottom',
+                            labels: { font: { size: 10, weight: 'bold' } }
+                        }
+                    }
+                }
+            });
+
+            // 2. Governance Principles Radar Chart (Radar)
+            const govRadarCtx = document.getElementById('governanceRadarChart').getContext('2d');
+            new Chart(govRadarCtx, {
+                type: 'radar',
+                data: {
+                    labels: ['الشفافية', 'المساءلة', 'المسؤولية', 'العدالة', 'المشاركة', 'الرقابة الداخلية', 'الالتحام بالقوانين'],
+                    datasets: [
+                        {
+                            label: 'الوضع الحالي بالكلية',
+                            data: [60, 80, 85, 75, 65, 70, 75],
+                            fill: true,
+                            backgroundColor: 'rgba(2, 132, 199, 0.2)',
+                            borderColor: '#0284c7',
+                            pointBackgroundColor: '#0284c7',
+                            pointBorderColor: '#fff',
+                            pointHoverBackgroundColor: '#fff',
+                            pointHoverBorderColor: '#0284c7'
+                        },
+                        {
+                            label: 'المستهدف المطلوب',
+                            data: [90, 100, 100, 95, 90, 95, 98],
+                            fill: true,
+                            backgroundColor: 'rgba(16, 185, 129, 0.15)',
+                            borderColor: '#10b981',
+                            pointBackgroundColor: '#10b981',
+                            pointBorderColor: '#fff',
+                            pointHoverBackgroundColor: '#fff',
+                            pointHoverBorderColor: '#10b981'
+                        }
+                    ]
+                },
+                options: {
+                    responsive: true,
+                    maintainAspectRatio: false,
+                    scales: {
+                        r: {
+                            suggestedMin: 50,
+                            suggestedMax: 100,
+                            ticks: { font: { size: 9 }, backdropColor: 'transparent' },
+                            pointLabels: { font: { size: 10, weight: 'bold' } }
+                        }
+                    },
+                    plugins: {
+                        legend: {
+                            position: 'bottom',
+                            labels: { font: { size: 11, weight: 'bold' } }
+                        }
+                    }
+                }
+            });
+
+            // 3. Digital Transformation Dimensions Chart
+            const digitalCtx = document.getElementById('digitalDimensionsChart').getContext('2d');
+            new Chart(digitalCtx, {
+                type: 'bar',
+                data: {
+                    labels: ['الخدمات الرقمية', 'الأمن السيبراني', 'الأرشفة الإلكترونية', 'سرعة الخدمات', 'جودة البيانات'],
+                    datasets: [{
+                        label: 'نسبة التقييم والجاهزية الحالية بالكلية',
+                        data: [75, 65, 45, 60, 85],
+                        backgroundColor: '#6366f1',
+                        borderRadius: 6
+                    }]
+                },
+                options: {
+                    responsive: true,
+                    maintainAspectRatio: false,
+                    scales: {
+                        y: {
+                            beginAtZero: true,
+                            max: 100,
+                            ticks: { callback: function(value) { return value + '%'; }, font: { size: 10 } }
+                        },
+                        x: { ticks: { font: { size: 10, weight: 'bold' } } }
+                    },
+                    plugins: {
+                        legend: {
+                            position: 'bottom',
+                            labels: { font: { size: 11, weight: 'bold' } }
+                        }
+                    }
+                }
+            });
+
+            // 4. KPIs Chart (Current vs Target)
+            const kpiCtx = document.getElementById('kpisComparisonChart').getContext('2d');
+            new Chart(kpiCtx, {
+                type: 'bar',
+                data: {
+                    labels: ['مستوى الشفافية', 'نسبة الالتزام بالسياسات', 'سرعة إنجاز المعاملات (تقديري)', 'رضا أصحاب المصالح', 'نسبة التحول الرقمى', 'دقة البيانات وجودتها', 'كفاءة الخدمات', 'عدد الشكاوى ونسب حلها', 'نسبة التدريب والتطوير', 'مستوى الأمن السيبراني'],
+                    datasets: [
+                        {
+                            label: 'الوضع الحالي بالكلية',
+                            data: [60, 70, 40, 65, 35, 75, 40, 55, 30, 50],
+                            backgroundColor: '#fbbf24',
+                            borderRadius: 6
+                        },
+                        {
+                            label: 'المستهدف (خلال عام)',
+                            data: [90, 100, 95, 90, 100, 98, 85, 95, 80, 90],
+                            backgroundColor: '#0284c7',
+                            borderRadius: 6
+                        }
+                    ]
+                },
+                options: {
+                    responsive: true,
+                    maintainAspectRatio: false,
+                    scales: {
+                        y: {
+                            beginAtZero: true,
+                            max: 100,
+                            ticks: { callback: function(value) { return value + '%'; }, font: { size: 10 } }
+                        },
+                        x: { ticks: { font: { size: 9, weight: 'bold' } } }
+                    },
+                    plugins: {
+                        legend: {
+                            position: 'bottom',
+                            labels: { font: { size: 11, weight: 'bold' } }
+                        }
+                    }
+                }
+            });
+
+            // 5. Benchmarking Grouped Chart
+            const benchmarkCtx = document.getElementById('benchmarkingChart').getContext('2d');
+            new Chart(benchmarkCtx, {
+                type: 'bar',
+                data: {
+                    labels: ['الأداء (Performance)', 'العمليات (Processes)', 'التقنيات (Technologies)', 'الحوكمة (Governance)'],
+                    datasets: [
+                        {
+                            label: 'كلية التربية - جامعة الإسكندرية',
+                            data: [60, 55, 45, 60],
+                            backgroundColor: '#0284c7',
+                            borderRadius: 6
+                        },
+                        {
+                            label: 'كلية التربية - جامعة عين شمس (المرجع)',
+                            data: [80, 75, 78, 72],
+                            backgroundColor: '#f59e0b',
+                            borderRadius: 6
+                        }
+                    ]
+                },
+                options: {
+                    responsive: true,
+                    maintainAspectRatio: false,
+                    indexAxis: 'y',
+                    scales: {
+                        x: {
+                            beginAtZero: true,
+                            max: 100,
+                            ticks: { callback: function(value) { return value + ' نقطة'; }, font: { size: 10 } }
+                        },
+                        y: { ticks: { font: { size: 10, weight: 'bold' } } }
+                    },
+                    plugins: {
+                        legend: {
+                            position: 'bottom',
+                            labels: { font: { size: 11, weight: 'bold' } }
+                        }
+                    }
+                }
+            });
+
+        });
+    </script>
+</body>
+</html>
